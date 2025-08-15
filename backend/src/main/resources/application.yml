@@ -1,0 +1,64 @@
+# Spring Boot Application Configuration for Portfolio Backend
+# Author: Sumit Krishna Waghmare
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: sumit-portfolio-backend
+  
+  # Database Configuration (PostgreSQL)
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/portfolio_db}
+    username: ${DATABASE_USERNAME:postgres}
+    password: ${DATABASE_PASSWORD:password}
+    driver-class-name: org.postgresql.Driver
+  
+  # JPA/Hibernate Configuration
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+  
+  # Profile Configuration
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+
+# WhatsApp Configuration
+whatsapp:
+  phone:
+    number: ${WHATSAPP_PHONE_NUMBER:919665658240}
+
+# Logging Configuration
+logging:
+  level:
+    com.sumitwaghmare.portfolio: INFO
+    org.springframework.web: INFO
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+# Management and Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized
+
+# Application Information
+info:
+  app:
+    name: "Sumit Krishna Waghmare Portfolio Backend"
+    version: "1.0.0"
+    description: "Backend API for portfolio website with contact form and WhatsApp integration"
+    author: "Sumit Krishna Waghmare"
+    contact: "sumit@codeelevate.com"
